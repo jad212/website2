@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WHITE & CO.</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="web.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <div class="logo" onclick="showHome()">WHITE & CO.</div>
+
+    <div class="links">
+      <a href="#home" onclick="showHome()">HOME</a>
+      <a href="#shop" onclick="showHome()">SHOP</a>
+      <a href="#about" onclick="showHome()">ABOUT</a>
+    </div>
+
+    <div class="cart" id="cart-count">🛒 0</div>
+  </div>
+
+  <!-- HOME PAGE -->
+  <div id="home-page">
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <h1>BLACK ESSENTIALS</h1>
+      <p>Minimal. Clean. Premium.</p>
+
+      <button onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">
+        SHOP NOW
+      </button>
+    </section>
+
+    <!-- CATEGORY SECTION -->
+    <section class="category-hero">
+
+      <div class="category-card" onclick="scrollToShop('tops')">
+        <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1200&q=80" alt="Tops">
+        <div class="overlay">TOPS</div>
+      </div>
+
+      <div class="category-card" onclick="scrollToShop('bottoms')">
+        <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=1200&q=80" alt="Bottoms">
+        <div class="overlay">BOTTOMS</div>
+      </div>
+
+      <div class="category-card" onclick="scrollToShop('outerwear')">
+        <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=1200&q=80" alt="Outerwear">
+        <div class="overlay">OUTERWEAR</div>
+      </div>
+
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about">
+      <h2>ABOUT WHITE & CO.</h2>
+      <p>WHITE & CO. is a modern fashion brand focused on minimal design.</p>
+      <p>Premium quality, clean aesthetics, timeless style.</p>
+    </section>
+
+    <!-- SHOP -->
+    <section id="shop">
+      <h2>SHOP COLLECTION</h2>
+
+      <div class="categories">
+        <button onclick="filterProducts('all')">ALL</button>
+        <button onclick="filterProducts('tops')">TOPS</button>
+        <button onclick="filterProducts('bottoms')">BOTTOMS</button>
+        <button onclick="filterProducts('outerwear')">OUTERWEAR</button>
+        <button onclick="filterProducts('sets')">SETS</button>
+      </div>
+
+      <div class="grid">
+
+        <div class="card tops" onclick="openProduct('Classic Shirt', '$45', 'https://images.unsplash.com/photo-1583743814966-8936f37f4c84?auto=format&fit=crop&w=900&q=80', 'Clean black shirt for everyday wear with a minimal premium look.')">
+          <div class="img-wrap">
+            <img src="/classic.png" alt="Classic Shirt">
+          </div>
+          <p>Classic Shirt</p>
+          <span>$45</span>
+        </div>
+
+        <div class="card outerwear" onclick="openProduct('Minimal Jacket', '$120', 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=80', 'Minimal black jacket with a clean silhouette and premium feel.')">
+          <div class="img-wrap">
+            <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=80" alt="Minimal Jacket">
+          </div>
+          <p>Minimal Jacket</p>
+          <span>$120</span>
+        </div>
+
+        <div class="card bottoms" onclick="openProduct('Relaxed Pants', '$70', 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=900&q=80', 'Relaxed black pants designed for comfort and clean styling.')">
+          <div class="img-wrap">
+            <img src="/relaxed.png" alt="Relaxed Pants">
+          </div>
+          <p>Relaxed Pants</p>
+          <span>$70</span>
+        </div>
+
+        <div class="card tops" onclick="openProduct('Oversized Tee', '$39', 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=900&q=80', 'Soft black oversized tee with a clean and modern feel.')">
+          <div class="img-wrap">
+            <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=900&q=80" alt="Oversized Tee">
+          </div>
+          <p>Oversized Tee</p>
+          <span>$39</span>
+        </div>
+
+        <div class="card outerwear" onclick="openProduct('New Season Jacket', '$150', 'https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=900&q=80', 'New season black jacket with a strong structured look.')">
+          <div class="img-wrap">
+            <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=900&q=80" alt="New Season Jacket">
+          </div>
+          <p>New Season Jacket</p>
+          <span>$150</span>
+        </div>
+
+        <div class="card sets" onclick="openProduct('Urban Set', '$95', 'https://images.unsplash.com/photo-1520975916090-3105956dac38?auto=format&fit=crop&w=900&q=80', 'A clean black urban set with a modern minimal aesthetic.')">
+          <div class="img-wrap">
+            <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38?auto=format&fit=crop&w=900&q=80" alt="Urban Set">
+          </div>
+          <p>Urban Set</p>
+          <span>$95</span>
+        </div>
+
+        <div class="card tops" onclick="openProduct('Black Hoodie', '$85', 'https://images.unsplash.com/photo-1578587018452-892bacefd3f2?auto=format&fit=crop&w=900&q=80', 'Premium black hoodie with a clean oversized fit.')">
+          <div class="img-wrap">
+            <img src="/hoodie.png" alt="Black Hoodie">
+          </div>
+          <p>Black Hoodie</p>
+          <span>$85</span>
+        </div>
+
+        <div class="card bottoms" onclick="openProduct('Black Sweatpants', '$65', 'https://images.unsplash.com/photo-1583846783214-7229a91b20ed?auto=format&fit=crop&w=900&q=80', 'Relaxed black sweatpants for everyday comfort.')">
+          <div class="img-wrap">
+            <img src="/sweatpants.png" alt="Black Sweatpants">
+          </div>
+          <p>Black Sweatpants</p>
+          <span>$65</span>
+        </div>
+
+        <div class="card outerwear" onclick="openProduct('Zip Hoodie', '$95', 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=900&q=80', 'Minimal zip hoodie with premium structure.')">
+          <div class="img-wrap">
+            <img src="/zip.jpg" alt="Zip Hoodie">
+          </div>
+          <p>Zip Hoodie</p>
+          <span>$95</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="socials">
+        <a href="https://www.facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.tiktok.com" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        <a href="https://web.whatsapp.com/" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      </div>
+
+      <p>© 2026 WHITE & CO.</p>
+    </footer>
+
+  </div>
+
+  <!-- PRODUCT DETAILS PAGE -->
+  <div id="product-view" class="product-view">
+    <button class="back-btn" onclick="showHome()">← BACK</button>
+
+    <div class="product-page">
+      <div class="product-image">
+        <div class="product-image-box">
+          <img id="product-img" src="" alt="Product image">
+        </div>
+      </div>
+
+      <div class="product-details">
+        <h1 id="product-name"></h1>
+        <p class="price" id="product-price"></p>
+        <p class="description" id="product-description"></p>
+
+        <div class="product-info">
+          <p>Premium Fabric</p>
+          <p>Oversized Fit</p>
+          <p>Everyday Essential</p>
+        </div>
+
+        <h3>Select Size</h3>
+
+        <div class="sizes">
+          <button class="size-btn" onclick="selectSize(this,'S')">S</button>
+          <button class="size-btn" onclick="selectSize(this,'M')">M</button>
+          <button class="size-btn" onclick="selectSize(this,'L')">L</button>
+          <button class="size-btn" onclick="selectSize(this,'XL')">XL</button>
+        </div>
+
+        <button class="add-cart" onclick="addToCart()">ADD TO CART</button>
+
+        <a class="whatsapp-btn" href="https://web.whatsapp.com/" target="_blank">
+          ORDER ON WHATSAPP
+        </a>
+
+        <!-- REAL CART -->
+        <div class="cart-panel">
+          <h3>Your Cart</h3>
+
+          <div id="cart-items"></div>
+
+          <p id="cart-total">Total: $0</p>
+
+          <input type="tel" id="phone" placeholder="Phone Number">
+          <input type="text" id="address" placeholder="Address">
+          <textarea id="notes" placeholder="Notes"></textarea>
+
+          <button onclick="checkout()">CHECKOUT</button>
+
+          <div id="order-result"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let cart = [];
+    let size = "";
+    let product = "";
+    let price = "";
+    let image = "";
+
+    function openProduct(n, p, i, d) {
+      document.getElementById("home-page").style.display = "none";
+      document.getElementById("product-view").style.display = "block";
+
+      document.getElementById("product-name").innerText = n;
+      document.getElementById("product-price").innerText = p;
+      document.getElementById("product-img").src = i;
+      document.getElementById("product-img").alt = n;
+      document.getElementById("product-description").innerText = d;
+
+      product = n;
+      price = p;
+      image = i;
+      size = "";
+
+      document.querySelectorAll(".size-btn").forEach(b => b.classList.remove("active"));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showHome() {
+      document.getElementById("product-view").style.display = "none";
+      document.getElementById("home-page").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function selectSize(btn, s) {
+      document.querySelectorAll(".size-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      size = s;
+    }
+
+    function addToCart() {
+      if (size === "") {
+        alert("Select size");
+        return;
+      }
+
+      cart.push({
+        name: product,
+        size: size,
+        price: price
+      });
+
+      document.getElementById("cart-count").innerText = "🛒 " + cart.length;
+      updateCart();
+      alert(product + " | Size: " + size + " added to cart.");
+    }
+
+    function updateCart() {
+      let cartItems = document.getElementById("cart-items");
+      let total = 0;
+
+      cartItems.innerHTML = "";
+
+      cart.forEach((item, index) => {
+        let numberPrice = Number(item.price.replace("$", ""));
+        total += numberPrice;
+
+        cartItems.innerHTML += `
+          <div class="cart-item">
+            <p>${item.name}</p>
+            <small>Size: ${item.size}</small>
+            <span>${item.price}</span>
+            <button onclick="removeItem(${index})">Remove</button>
+          </div>
+        `;
+      });
+
+      document.getElementById("cart-total").innerText = "Total: $" + total;
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      document.getElementById("cart-count").innerText = "🛒 " + cart.length;
+      updateCart();
+    }
+
+    function checkout() {
+      let phone = document.getElementById("phone").value;
+      let address = document.getElementById("address").value;
+      let notes = document.getElementById("notes").value;
+
+      if (cart.length === 0) {
+        alert("Your cart is empty");
+        return;
+      }
+
+      if (phone === "" || address === "") {
+        alert("Enter phone number and address");
+        return;
+      }
+
+      let total = 0;
+      let order = "<h3>Order Saved</h3>";
+
+      cart.forEach(item => {
+        total += Number(item.price.replace("$", ""));
+
+        order += `
+          <p><strong>${item.name}</strong> | Size: ${item.size} | ${item.price}</p>
+        `;
+      });
+
+      order += `
+        <hr>
+        <p><strong>Total:</strong> $${total}</p>
+        <p><strong>Phone:</strong> ${phone}</p>
+        <p><strong>Address:</strong> ${address}</p>
+        <p><strong>Notes:</strong> ${notes}</p>
+      `;
+
+      document.getElementById("order-result").innerHTML = order;
+    }
+
+    function filterProducts(category) {
+      const cards = document.querySelectorAll(".card");
+
+      cards.forEach(card => {
+        if (category === "all") {
+          card.style.display = "block";
+        } else if (card.classList.contains(category)) {
+          card.style.display = "block";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    }
+
+    function scrollToShop(category) {
+      document.getElementById("shop").scrollIntoView({behavior:"smooth"});
+      filterProducts(category);
+    }
+  </script>
+
+</body>
+</html>
